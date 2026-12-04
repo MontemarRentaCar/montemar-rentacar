@@ -2216,7 +2216,7 @@ showPage('home');
   }
 })();
 </script>
-<!-- Navidad: solo del 1 de diciembre al 6 de enero (se quita sola). Guirnalda de luces, ramas de abeto con bolas a los lados y saludo en el idioma elegido. -->
+<!-- Fiestas (IDEAS U151): Navidad del 4 al 31 de diciembre de 2026, Año Nuevo del 1 al 4 de enero de 2027 y Reyes del 5 (cabalgata) al 8 de enero; el 9 se quita sola. -->
 <style>
 .nav-xmas{position:absolute;left:0;right:0;top:68px;height:40px;pointer-events:none;z-index:1}
 .nav-xmas svg{display:block;width:100%;height:40px;overflow:visible}
@@ -2235,6 +2235,16 @@ showPage('home');
 .xmas-pie svg{display:block;overflow:visible}
 .xmas-pie .brazo{transform-box:fill-box;transform-origin:85% 92%;animation:xmasSaludo 1.4s ease-in-out infinite alternate}
 .xmas-pie .asoma{animation:xmasAsoma 6s ease-in-out infinite}
+.xmas-pie .pata{transform-box:fill-box;transform-origin:50% 0;animation:xmasPaso .9s ease-in-out infinite alternate}
+.xmas-pie .pata.b{animation-delay:-.9s}
+.xmas-pie .lomo{animation:xmasLomo .45s ease-in-out infinite alternate}
+@keyframes xmasPaso{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+@keyframes xmasLomo{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+.xmas-pie .reno{transform-box:fill-box;transform-origin:50% 100%;animation:xmasReno 3.2s ease-in-out infinite alternate}
+.xmas-pie .nariz-luz{animation:xmasNariz 1.6s ease-in-out infinite}
+@keyframes xmasReno{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes xmasNariz{0%,100%{opacity:.15}50%{opacity:.6}}
+.xmas-pie .humo{animation:xmasParpadeo 2.4s ease-in-out infinite}
 .xmas-pie .estrella{animation:xmasParpadeo 2s ease-in-out infinite}
 .xmas-pie .burbuja{animation:xmasBurbuja 2.4s linear infinite}
 .xmas-pie .burbuja.b{animation-delay:-.8s}.xmas-pie .burbuja.c{animation-delay:-1.6s}
@@ -2249,7 +2259,7 @@ showPage('home');
 @keyframes xmasFuego{0%{transform:scale(.15);opacity:0}12%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
 @keyframes xmasParpadeo{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes xmasBalanceo{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@media (prefers-reduced-motion:reduce){.nav-xmas .luz,.xmas-lado .bola,.xmas-lado .copo,.xmas-lado .fuego,.xmas-pie .brazo,.xmas-pie .asoma,.xmas-pie .estrella,.xmas-pie .burbuja,.xmas-pie .globo{animation:none}}
+@media (prefers-reduced-motion:reduce){.nav-xmas .luz,.xmas-lado .bola,.xmas-lado .copo,.xmas-lado .fuego,.xmas-pie .brazo,.xmas-pie .asoma,.xmas-pie .estrella,.xmas-pie .burbuja,.xmas-pie .globo,.xmas-pie .humo,.xmas-pie .pata,.xmas-pie .lomo,.xmas-pie .reno,.xmas-pie .nariz-luz{animation:none}}
 .xmas-saludo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto;text-align:center;text-transform:uppercase}
 .xmas-saludo .t1{text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:10px;color:#F3D27A;font-size:14px;font-weight:700;letter-spacing:.18em;line-height:1.4}
 .xmas-saludo .t2{color:rgba(255,255,255,.72);font-size:11px;font-weight:600;letter-spacing:.14em;line-height:1.5;text-wrap:balance}
@@ -2258,13 +2268,14 @@ showPage('home');
 </style>
 <script>
 (function () {
-  // Del 4 al 31 de diciembre de 2026: Navidad; del 1 al 6 de enero de 2027: Año Nuevo. Desde el 7 de enero, nada.
+  // Del 4 al 31 de diciembre de 2026: Navidad; del 1 al 4 de enero de 2027: Año Nuevo; del 5 (cabalgata) al 8 de enero: Reyes. Desde el 9 de enero, nada.
   var hoy = new Date(), dia = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
-  var MODO = window.__xmasModo || (dia >= '2027-01-01' && dia <= '2027-01-06' ? 'nuevo' : dia >= '2026-12-04' && dia <= '2026-12-31' ? 'navidad' : '');
+  var MODO = window.__xmasModo || (dia >= '2027-01-05' && dia <= '2027-01-08' ? 'reyes' : dia >= '2027-01-01' && dia <= '2027-01-04' ? 'nuevo' : dia >= '2026-12-04' && dia <= '2026-12-31' ? 'navidad' : '');
   if (!MODO) return;
   var GRACIAS = { es: 'Gracias por confiar en nosotros', en: 'Thank you for choosing us', fr: 'Merci de votre confiance', de: 'Danke für Ihr Vertrauen', it: 'Grazie per la vostra fiducia', nl: 'Bedankt voor uw vertrouwen', pl: 'Dziękujemy za zaufanie', fi: 'Kiitos luottamuksestanne' };
   var SALUDO = {
     navidad: { es: '¡Felices fiestas!', en: 'Happy holidays!', fr: 'Joyeuses fêtes !', de: 'Frohe Festtage!', it: 'Buone feste!', nl: 'Fijne feestdagen!', pl: 'Wesołych Świąt!', fi: 'Hyvää joulua!' },
+    reyes: { es: '¡Felices Reyes!', en: 'Happy Epiphany!', fr: 'Joyeuse Épiphanie !', de: 'Frohes Dreikönigsfest!', it: 'Buona Epifania!', nl: 'Fijne Driekoningen!', pl: 'Wesołego Święta Trzech Króli!', fi: 'Hyvää loppiaista!' },
     nuevo: { es: '¡Feliz 2027!', en: 'Happy New Year 2027!', fr: 'Bonne année 2027 !', de: 'Frohes neues Jahr 2027!', it: 'Buon anno 2027!', nl: 'Gelukkig nieuwjaar 2027!', pl: 'Szczęśliwego Nowego Roku 2027!', fi: 'Hyvää uutta vuotta 2027!' }
   };
   var hero = document.getElementById('heroSection'), inner = hero && hero.querySelector('.hero-inner');
@@ -2283,7 +2294,7 @@ showPage('home');
 
   // Guirnalda de luces bajo el menú
   function luces() {
-    var w = hero.clientWidth || 390, n = Math.max(6, Math.round(w / 46)), paso = w / n, COL = MODO === 'nuevo' ? ['#F3D27A', '#F7F3E8', '#E5484D', '#9CC7F0'] : ['#E5484D', '#F3D27A', '#3FB37F', '#F7F3E8'], CL = 'abcd';
+    var w = hero.clientWidth || 390, n = Math.max(6, Math.round(w / 46)), paso = w / n, COL = MODO === 'nuevo' ? ['#F3D27A', '#F7F3E8', '#E5484D', '#9CC7F0'] : MODO === 'reyes' ? ['#F3D27A', '#B98AE0', '#F7F3E8', '#E5484D'] : ['#E5484D', '#F3D27A', '#3FB37F', '#F7F3E8'], CL = 'abcd';
     var cable = 'M0,4';
     for (var i = 0; i < n; i++) cable += ' Q' + f(i * paso + paso / 2) + ',22 ' + f((i + 1) * paso) + ',4';
     var s = '<path class="cable" d="' + cable + '"/>';
@@ -2481,6 +2492,37 @@ showPage('home');
       '</g>';
   }
 
+  // Rudolf, el reno de la nariz roja, asomándose a la izquierda de Papá Noel (mismas medidas que Papá Noel; va detrás de él)
+  function rudolf() {
+    var M = '#8B5A2B', MC = '#A9744A', A = '#6B4528';
+    var s = '<defs><linearGradient id="xgreno" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A06A38"/><stop offset="1" stop-color="#76491F"/></linearGradient></defs>';
+    s += '<g class="reno">';
+    // cuello y pecho
+    s += '<path d="M14,200 C12,170 10,150 14,132 L40,128 C46,150 52,176 58,200 Z" fill="url(#xgreno)"/>';
+    s += '<path d="M22,200 C22,178 24,160 28,146 C34,160 38,180 40,200 Z" fill="#C9A27A" opacity=".55"/>';
+    // collar rojo con cascabel
+    s += '<path d="M12,146 Q28,156 46,144" fill="none" stroke="#C8202B" stroke-width="6" stroke-linecap="round"/>';
+    s += '<circle cx="28" cy="156" r="5" fill="#E8C25A" stroke="#A8781C" stroke-width="1"/><path d="M25.5,157.5 L30.5,157.5" stroke="#8A6414" stroke-width="1.2"/>';
+    // cornamenta
+    var cuerno = function (d) { return '<path d="' + d + '" fill="none" stroke="' + A + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    s += cuerno('M14,106 C10,94 6,84 0,72 M6,84 L-4,82 M3,77 L6,66');
+    s += cuerno('M32,104 C36,92 42,82 50,72 M41,84 L50,86 M46,77 L44,66');
+    // orejas
+    s += '<path d="M10,110 C2,104 -4,104 -8,108 C-2,112 4,114 10,114 Z" fill="' + M + '"/><path d="M36,108 C44,100 50,100 54,103 C48,109 42,111 36,112 Z" fill="' + M + '"/>';
+    // cabeza y hocico
+    s += '<ellipse cx="22" cy="120" rx="17" ry="15" fill="url(#xgreno)"/>';
+    s += '<ellipse cx="8" cy="130" rx="12" ry="8.5" fill="' + MC + '"/>';
+    s += '<path d="M2,134 Q8,138 14,135" fill="none" stroke="#5E3E22" stroke-width="1.4" stroke-linecap="round"/>';
+    // ojos
+    s += '<ellipse cx="17" cy="115" rx="3.4" ry="4" fill="#fff"/><circle cx="16.4" cy="115.6" r="2.2" fill="#2B1B14"/><circle cx="15.8" cy="114.6" r=".8" fill="#fff"/>';
+    s += '<ellipse cx="29" cy="114" rx="3.4" ry="4" fill="#fff"/><circle cx="28.4" cy="114.6" r="2.2" fill="#2B1B14"/><circle cx="27.8" cy="113.6" r=".8" fill="#fff"/>';
+    // la nariz roja que brilla
+    s += '<circle class="nariz-luz" cx="-3" cy="128" r="12" fill="#FF3B3F" opacity=".35"/>';
+    s += '<circle cx="-3" cy="128" r="6.4" fill="#E0242B"/><circle cx="-5" cy="125.6" r="1.8" fill="rgba(255,255,255,.75)"/>';
+    s += '</g>';
+    return s;
+  }
+
   // 1 de enero: copas de cava brindando (caja de 130 x 200)
   function copas() {
     function copa(x, giro) {
@@ -2510,6 +2552,144 @@ showPage('home');
     return s + '<path d="M62,194 L74,194 L71,200 L65,200 Z" fill="#E0B54A"/>';
   }
 
+  // 6 de enero: estrella de Oriente con su estela y estrellitas doradas en las esquinas
+  function estrellas(w, h, grande) {
+    var s = DEFS + '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="url(#xgluz)"/>';
+    var cx = w * (grande ? 0.6 : 0.62), cy = h * (grande ? 0.26 : 0.42), R = grande ? 26 : Math.min(16, w * 0.17);
+    // estela hacia la esquina
+    s += '<path d="M' + f(cx) + ',' + f(cy) + ' Q' + f(w * 0.3) + ',' + f(cy * 0.35) + ' ' + f(-4) + ',' + f(grande ? 6 : 4) + '" fill="none" stroke="rgba(243,210,122,.55)" stroke-width="' + (grande ? 5 : 3) + '" stroke-linecap="round"/>' +
+      '<path d="M' + f(cx) + ',' + f(cy) + ' Q' + f(w * 0.34) + ',' + f(cy * 0.6) + ' ' + f(-4) + ',' + f(cy * 0.5) + '" fill="none" stroke="rgba(243,210,122,.3)" stroke-width="' + (grande ? 3 : 2) + '" stroke-linecap="round"/>';
+    // la estrella: cuatro rayos largos y cuatro cortos, el de abajo más largo
+    var pts = [];
+    for (var k = 0; k < 16; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 8, largo = k % 2 ? R * 0.22 : (k % 4 === 0 ? R : R * 0.55);
+      if (k === 8) largo = R * 1.6;
+      pts.push(f(cx + Math.cos(a) * largo) + ',' + f(cy + Math.sin(a) * largo));
+    }
+    s += '<g class="copo a" style="filter:drop-shadow(0 0 ' + (grande ? 10 : 6) + 'px #F3D27A)"><polygon points="' + pts.join(' ') + '" fill="#F7DC8A"/><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R * 0.16) + '" fill="#FFF8E1"/></g>';
+    // estrellitas y polvo dorado
+    var semilla = 11;
+    function azar() { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; }
+    for (var q = 0; q < (grande ? 16 : 5); q++) {
+      var x = azar() * w, y = h * (0.06 + azar() * 0.9), r = (grande ? 2 : 1.4) + azar() * (grande ? 3 : 1.5);
+      if (Math.hypot(x - cx, y - cy) < R * 1.8) continue;
+      s += '<path class="copo ' + 'abc'[q % 3] + '" d="M' + f(x) + ',' + f(y - r * 2) + ' L' + f(x + r * 0.5) + ',' + f(y - r * 0.5) + ' L' + f(x + r * 2) + ',' + f(y) + ' L' + f(x + r * 0.5) + ',' + f(y + r * 0.5) + ' L' + f(x) + ',' + f(y + r * 2) + ' L' + f(x - r * 0.5) + ',' + f(y + r * 0.5) + ' L' + f(x - r * 2) + ',' + f(y) + ' L' + f(x - r * 0.5) + ',' + f(y - r * 0.5) + 'Z" fill="#F3D27A" opacity=".85"/>';
+    }
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>';
+  }
+
+  // Un Rey Mago de pie con su regalo (centrado en x; los pies en y = 200)
+  // o: { piel, capa, tunica, barba ('blanca' | 'castana' | 'negra'), turbante, regalo ('oro' | 'incienso' | 'mirra') }
+  function rey(x, o) {
+    var s = '';
+    // túnica y capa
+    s += '<path d="M' + (x - 22) + ',114 Q' + x + ',102 ' + (x + 22) + ',114 L' + (x + 31) + ',200 L' + (x - 31) + ',200 Z" fill="' + o.tunica + '"/>';
+    s += '<rect x="' + (x - 3) + '" y="112" width="6" height="88" fill="#E8C25A"/>';
+    s += '<path d="M' + (x - 27) + ',116 Q' + x + ',104 ' + (x + 27) + ',116 L' + (x + 37) + ',200 L' + (x + 20) + ',200 L' + (x + 13) + ',126 Q' + x + ',121 ' + (x - 13) + ',126 L' + (x - 20) + ',200 L' + (x - 37) + ',200 Z" fill="' + o.capa + '"/>';
+    s += '<path d="M' + (x - 37) + ',196 L' + (x + 37) + ',196" stroke="#E8C25A" stroke-width="4"/>';
+    s += '<path d="M' + (x - 22) + ',113 Q' + x + ',124 ' + (x + 22) + ',113" fill="none" stroke="#E8C25A" stroke-width="3"/>';
+    // el regalo, con las dos manos
+    if (o.regalo === 'oro') {
+      s += '<rect x="' + (x - 13) + '" y="134" width="26" height="16" rx="2" fill="#D4A537" stroke="#8A6414" stroke-width="1.2"/>' +
+        '<path d="M' + (x - 13) + ',135 Q' + x + ',122 ' + (x + 13) + ',135 Z" fill="#E8C25A" stroke="#8A6414" stroke-width="1.2"/>' +
+        '<rect x="' + (x - 2.5) + '" y="139" width="5" height="6" rx="1" fill="#8A6414"/>' +
+        '<circle cx="' + (x - 7) + '" cy="129" r="1.6" fill="#FFF3C4"/><circle cx="' + (x + 6) + '" cy="128" r="1.3" fill="#FFF3C4"/>';
+    } else if (o.regalo === 'incienso') {
+      s += '<path d="M' + (x - 11) + ',134 Q' + x + ',154 ' + (x + 11) + ',134 Z" fill="#B8862A" stroke="#6E4E14" stroke-width="1.2"/>' +
+        '<path d="M' + (x - 10) + ',134 Q' + x + ',122 ' + (x + 10) + ',134 Z" fill="#D4A537" stroke="#6E4E14" stroke-width="1.2"/><circle cx="' + x + '" cy="124" r="2.4" fill="#E8C25A"/>' +
+        '<path class="humo" d="M' + x + ',120 C' + (x - 6) + ',112 ' + (x + 6) + ',106 ' + x + ',98 C' + (x - 5) + ',92 ' + (x + 4) + ',88 ' + (x + 1) + ',82" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/>';
+    } else {
+      s += '<path d="M' + (x - 6) + ',124 L' + (x + 6) + ',124 L' + (x + 5) + ',129 Q' + (x + 13) + ',136 ' + (x + 9) + ',148 L' + (x - 9) + ',148 Q' + (x - 13) + ',136 ' + (x - 5) + ',129 Z" fill="#7A3E9D" stroke="#4B2263" stroke-width="1.2"/>' +
+        '<rect x="' + (x - 7) + '" y="120" width="14" height="5" rx="2" fill="#E8C25A"/><circle cx="' + x + '" cy="137" r="2.4" fill="#E8C25A"/>';
+    }
+    s += '<ellipse cx="' + (x - 14) + '" cy="142" rx="4.5" ry="4" fill="' + o.piel + '"/><ellipse cx="' + (x + 14) + '" cy="142" rx="4.5" ry="4" fill="' + o.piel + '"/>';
+    // cabeza
+    s += '<circle cx="' + x + '" cy="88" r="15" fill="' + o.piel + '"/>';
+    var BAR = { blanca: ['#F7F5F0', '#D8D2C6'], castana: ['#8B5A2B', '#5E3B1A'], negra: ['#2A1E19', '#120C0A'] }[o.barba];
+    if (o.barba === 'blanca') s += '<path d="M' + (x - 15) + ',88 C' + (x - 16) + ',108 ' + (x - 6) + ',124 ' + x + ',126 C' + (x + 6) + ',124 ' + (x + 16) + ',108 ' + (x + 15) + ',88 C' + (x + 9) + ',97 ' + (x - 9) + ',97 ' + (x - 15) + ',88Z" fill="' + BAR[0] + '" stroke="' + BAR[1] + '" stroke-width="1"/>';
+    else s += '<path d="M' + (x - 14) + ',90 C' + (x - 13) + ',102 ' + (x - 6) + ',109 ' + x + ',110 C' + (x + 6) + ',109 ' + (x + 13) + ',102 ' + (x + 14) + ',90 C' + (x + 8) + ',97 ' + (x - 8) + ',97 ' + (x - 14) + ',90Z" fill="' + BAR[0] + '"/>';
+    s += '<path d="M' + (x - 7) + ',96 Q' + x + ',93 ' + (x + 7) + ',96" fill="none" stroke="' + BAR[o.barba === 'blanca' ? 1 : 0] + '" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<path d="M' + (x - 8) + ',85 Q' + (x - 5) + ',81 ' + (x - 2) + ',85" fill="none" stroke="#2B1B14" stroke-width="1.8" stroke-linecap="round"/><path d="M' + (x + 2) + ',85 Q' + (x + 5) + ',81 ' + (x + 8) + ',85" fill="none" stroke="#2B1B14" stroke-width="1.8" stroke-linecap="round"/>';
+    s += '<circle cx="' + x + '" cy="90" r="2.4" fill="' + (o.barba === 'negra' ? '#6E452D' : '#E79A84') + '"/>';
+    // corona o turbante
+    if (o.turbante) {
+      s += '<path d="M' + (x - 17) + ',82 C' + (x - 19) + ',60 ' + (x + 19) + ',60 ' + (x + 17) + ',82 Q' + x + ',76 ' + (x - 17) + ',82Z" fill="#F4F1EA" stroke="#D8D2C6" stroke-width="1"/>' +
+        '<path d="M' + (x - 16) + ',74 Q' + x + ',66 ' + (x + 16) + ',74" fill="none" stroke="#C8202B" stroke-width="3"/>' +
+        '<circle cx="' + x + '" cy="70" r="3.6" fill="#2E9E6B" stroke="#E8C25A" stroke-width="1.4"/>' +
+        '<path d="M' + x + ',66 C' + (x - 2) + ',56 ' + (x + 6) + ',50 ' + (x + 10) + ',48 C' + (x + 6) + ',54 ' + (x + 4) + ',60 ' + (x + 1) + ',66Z" fill="#7A3E9D"/>';
+    } else {
+      s += '<path d="M' + (x - 15) + ',80 L' + (x - 16) + ',64 L' + (x - 8) + ',72 L' + x + ',60 L' + (x + 8) + ',72 L' + (x + 16) + ',64 L' + (x + 15) + ',80 Z" fill="#E8C25A" stroke="#A8781C" stroke-width="1.2"/>' +
+        '<circle cx="' + x + '" cy="74" r="2.4" fill="#C8202B"/><circle cx="' + (x - 8) + '" cy="76" r="1.8" fill="#2E6FB5"/><circle cx="' + (x + 8) + '" cy="76" r="1.8" fill="#2E9E6B"/>';
+    }
+    return s;
+  }
+  // Un montón de regalos (caja de 140 x 200)
+  function regalos() {
+    return '<rect x="8" y="150" width="46" height="50" rx="2" fill="#C8202B"/><rect x="26.86" y="150" width="8.28" height="50" fill="#F3D27A"/><rect x="8" y="169" width="46" height="9" fill="#F3D27A"/><rect x="58" y="160" width="40" height="40" rx="2" fill="#2E6FB5"/><rect x="74.4" y="160" width="7.199999999999999" height="40" fill="#F7F3E8"/><rect x="58" y="175.2" width="40" height="7.199999999999999" fill="#F7F3E8"/><rect x="100" y="166" width="36" height="34" rx="2" fill="#2E7D4F"/><rect x="114.76" y="166" width="6.4799999999999995" height="34" fill="#E8C25A"/><rect x="100" y="178.92" width="36" height="6.12" fill="#E8C25A"/><rect x="16" y="112" width="34" height="38" rx="2" fill="#7A3E9D"/><rect x="29.94" y="112" width="6.12" height="38" fill="#F3D27A"/><rect x="16" y="126.44" width="34" height="6.84" fill="#F3D27A"/><rect x="56" y="122" width="36" height="38" rx="2" fill="#E8C25A"/><rect x="70.76" y="122" width="6.4799999999999995" height="38" fill="#C8202B"/><rect x="56" y="136.44" width="36" height="6.84" fill="#C8202B"/><rect x="96" y="138" width="30" height="28" rx="2" fill="#F7F3E8"/><rect x="108.3" y="138" width="5.3999999999999995" height="28" fill="#C8202B"/><rect x="96" y="148.64" width="30" height="5.04" fill="#C8202B"/><path d="M111,138 C99,126 95,136 111,138 C123,126 127,136 111,138Z" fill="#C8202B"/><rect x="30" y="80" width="30" height="32" rx="2" fill="#2E9E6B"/><rect x="42.3" y="80" width="5.3999999999999995" height="32" fill="#F7F3E8"/><rect x="30" y="92.16" width="30" height="5.76" fill="#F7F3E8"/><path d="M45,80 C33,68 29,78 45,80 C57,68 61,78 45,80Z" fill="#F7F3E8"/><rect x="62" y="94" width="26" height="28" rx="2" fill="#C8202B"/><rect x="72.66" y="94" width="4.68" height="28" fill="#E8C25A"/><rect x="62" y="104.64" width="26" height="5.04" fill="#E8C25A"/><path d="M75,94 C63,82 59,92 75,94 C87,82 91,92 75,94Z" fill="#E8C25A"/>';
+  }
+  // Un dromedario mirando a la derecha con su Rey montado (caja de unos 124 x 150: de y = -50 a y = 100, pezuñas abajo)
+  function camello(o, manta) {
+    // pata: muslo, rodilla marcada, caña fina y pezuña ancha; atras = las patas del otro lado, más oscuras
+    function pata(x, cl, trasera, atras) {
+      var c = atras ? '#9C6E3E' : 'url(#xgcam)', p = atras ? '#6E4C2A' : '#7E5733';
+      var d = trasera
+        ? 'M' + (x - 8) + ',50 C' + (x + 6) + ',50 ' + (x + 9) + ',60 ' + (x + 4) + ',74 L' + (x + 3) + ',78 Q' + (x + 4.4) + ',81 ' + (x + 2.4) + ',84 L' + (x + 2) + ',96 L' + (x - 2) + ',96 L' + (x - 2.4) + ',84 Q' + (x - 4.2) + ',80 ' + (x - 3) + ',76 C' + (x - 6) + ',66 ' + (x - 9) + ',58 ' + (x - 8) + ',50 Z'
+        : 'M' + (x - 5) + ',56 L' + (x + 5) + ',56 L' + (x + 3.4) + ',76 Q' + (x + 5) + ',79.5 ' + (x + 2.6) + ',83 L' + (x + 2) + ',96 L' + (x - 2) + ',96 L' + (x - 2.6) + ',83 Q' + (x - 5) + ',79.5 ' + (x - 3.4) + ',76 Z';
+      return '<g class="pata ' + cl + '"><path d="' + d + '" fill="' + c + '"/><ellipse cx="' + (x + 1) + '" cy="97.6" rx="4.8" ry="2.6" fill="' + p + '"/></g>';
+    }
+    var s = '<defs><linearGradient id="xgcam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDB37A"/><stop offset=".6" stop-color="#C49158"/><stop offset="1" stop-color="#A67644"/></linearGradient></defs>';
+    s += pata(31, 'a', true, true) + pata(85, 'b', false, true);
+    s += '<g class="lomo">';
+    // cola con borla
+    s += '<path d="M15,48 Q8,56 10,68" fill="none" stroke="#A67644" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="10" cy="70" rx="2.6" ry="4.4" fill="#5E3E22"/>';
+    // cuerpo, joroba, cuello y cabeza en una sola silueta
+    s += '<path d="M14,46 C20,30 34,10 48,10 C62,10 70,26 78,38 C86,42 92,36 96,24 C98,14 102,7 108,7 C114,7 120,11 122,16 C123,20 120,23 115,22 C110,22 106,23 104,26 C102,34 98,48 90,56 C86,62 80,66 74,66 C58,68 38,68 24,64 C16,62 10,54 14,46 Z" fill="url(#xgcam)"/>';
+    // luz sobre la joroba y sombra bajo el cuello
+    s += '<path d="M28,30 C36,16 54,12 64,22" fill="none" stroke="rgba(255,240,210,.45)" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M104,27 C101,38 96,49 88,57" fill="none" stroke="rgba(90,60,30,.35)" stroke-width="3" stroke-linecap="round"/>';
+    // oreja, ojo, ollar y boca
+    s += '<path d="M102,9 Q100,2 104,4 Q105,7 104,10 Z" fill="#A67644"/>';
+    s += '<ellipse cx="109" cy="12" rx="1.8" ry="1.4" fill="#2B1B14"/><path d="M106.6,10.6 Q109,9 111.4,10.6" fill="none" stroke="#7E5733" stroke-width="1"/>';
+    s += '<path d="M119.5,14 Q120.5,15.2 119.6,16.4" fill="none" stroke="#5E3E22" stroke-width="1.1" stroke-linecap="round"/>';
+    s += '<path d="M115,20.6 Q118,21.4 121,19.4" fill="none" stroke="#7E5733" stroke-width="1" stroke-linecap="round"/>';
+    // cabezada adornada y borla, como en la cabalgata
+    s += '<path d="M104,8 L106,23" stroke="#C8202B" stroke-width="2.2"/><path d="M106,15 L121,13" stroke="#C8202B" stroke-width="2"/>';
+    s += '<circle cx="105" cy="15.5" r="1.8" fill="#E8C25A"/><path d="M104,26 L102,34" stroke="#E8C25A" stroke-width="1.4"/><ellipse cx="102" cy="36" rx="2" ry="3" fill="#C8202B"/>';
+    // el Rey montado sobre la joroba (dibujo de pie a media escala; la manta le tapa las piernas)
+    s += '<g transform="translate(50 -78) scale(.5)">' + rey(0, o) + '</g>';
+    // riendas hasta las manos del Rey
+    s += '<path d="M118,15 Q86,4 57,-7" fill="none" stroke="#E8C25A" stroke-width="1.1"/>';
+    // manta sobre la joroba, con ribete dorado y flecos
+    s += '<path d="M30,26 Q48,0 70,24 L74,46 Q50,54 26,46 Z" fill="' + manta + '"/>';
+    s += '<path d="M26,46 Q50,54 74,46" fill="none" stroke="#E8C25A" stroke-width="3"/><path d="M30,26 Q48,0 70,24" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>';
+    for (var i = 0; i < 7; i++) { var fx = 29 + i * 7.5, fy = 47 + Math.sin(i / 6 * Math.PI) * 3.4; s += '<line x1="' + f(fx) + '" y1="' + f(fy) + '" x2="' + f(fx) + '" y2="' + f(fy + 6) + '" stroke="#E8C25A" stroke-width="1.6" stroke-linecap="round"/>'; }
+    s += '</g>';
+    s += pata(25, 'b', true, false) + pata(79, 'a', false, false);
+    return s;
+  }
+  var REYES = [
+    [{ piel: '#8A5A3C', capa: '#C8202B', tunica: '#2E6FB5', barba: 'negra', turbante: true, regalo: 'mirra' }, '#2E6FB5'],
+    [{ piel: '#F0C39E', capa: '#2E7D4F', tunica: '#C8202B', barba: 'castana', regalo: 'incienso' }, '#C8202B'],
+    [{ piel: '#F2C7A5', capa: '#7A3E9D', tunica: '#D4A537', barba: 'blanca', regalo: 'oro' }, '#7A3E9D']
+  ];
+  // 6 de enero: los tres Reyes en camello cruzan el pie de la portada hacia los regalos, que esperan a la derecha
+  function caravana(W, bh) {
+    var H = bh, k = (bh - 10) / 158, g = (bh - 8) / 140, anchoReg = 140 * g, sep = 128 * k, anchoCar = sep * 2 + 124 * k;
+    var fin = Math.max(0, W - anchoReg - 10 - 30 * k - anchoCar), desde = -anchoCar - 20, d = fin - desde;
+    var s = '<g transform="translate(' + f(W - anchoReg - 6) + ' ' + f(H - 200 * g - 6) + ') scale(' + g.toFixed(3) + ')">' + regalos() + '</g>';
+    var cam = '';
+    // Melchor delante, luego Gaspar y Baltasar
+    for (var i = 0; i < 3; i++) cam += '<g transform="translate(' + f(i * sep) + ' 0)">' + camello(REYES[i][0], REYES[i][1]) + '</g>';
+    s += '<g class="caravana"><g transform="translate(' + f(fin) + ' ' + f(H - 100 * k - 8) + ') scale(' + k.toFixed(3) + ')">' + cam + '</g></g>';
+    var dur = Math.max(12, d / 42);
+    var css = '@media (prefers-reduced-motion:no-preference){@keyframes xmasCaravana{0%{transform:translateX(' + f(-d) + 'px);opacity:0}4%{opacity:1}86%{transform:translateX(0);opacity:1}96%,100%{transform:translateX(0);opacity:0}}' +
+      '.xmas-pie .caravana{animation:xmasCaravana ' + dur.toFixed(1) + 's linear infinite}}';
+    var n = Math.max(4, Math.round(W / 160)), paso = W / n, suelo = 'M0,' + (H - 8);
+    for (var j = 0; j < n; j++) suelo += ' Q' + f(j * paso + paso / 2) + ',' + (H - (j % 2 ? 20 : 15)) + ' ' + f((j + 1) * paso) + ',' + (H - 8);
+    s += '<path d="' + suelo + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#F5F6F8"/>';
+    return '<style>' + css + '</style><svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + s + '</svg>';
+  }
+
   // Pie de la portada: nieve, y a los lados lo que toque según el día
   function escena(W, th) {
     var hn = 22, H = Math.max(th, hn), s = '';
@@ -2520,7 +2700,7 @@ showPage('home');
         s += '<g transform="translate(' + f(W - 14 - 140 * e) + ' ' + f(H - th) + ') scale(' + e.toFixed(3) + ')">' + globos() + '</g>';
       } else {
         s += '<g transform="translate(14 ' + f(H - th) + ') scale(' + e.toFixed(3) + ')">' + arbol() + '</g>';
-        s += '<g transform="translate(' + f(W - 140 * e) + ' ' + f(H - th) + ') scale(' + e.toFixed(3) + ')">' + papaNoel() + '</g>';
+        s += '<g transform="translate(' + f(W - 140 * e) + ' ' + f(H - th) + ') scale(' + e.toFixed(3) + ')">' + rudolf() + papaNoel() + '</g>';
       }
     }
     // montoncitos de nieve que se funden con la sección de abajo
@@ -2532,6 +2712,8 @@ showPage('home');
 
   // Hueco libre a cada lado sin tapar nada: lo que queda entre el borde y el contenido de la portada
   function dibujar() {
+    var anchoV = hero.clientWidth || 390, bh = anchoV < 640 ? 92 : anchoV < 1024 ? 120 : 150;
+    hero.style.paddingBottom = MODO === 'reyes' ? bh + 'px' : '';
     luces();
     var hr = hero.getBoundingClientRect(), W = hr.width, arriba = hr.top + 68;
     var hijos = [], cs = inner.children;
@@ -2561,10 +2743,12 @@ showPage('home');
       w = Math.min(110, libreHasta(h));
     }
     if (w < 40) izq.innerHTML = der.innerHTML = '';
-    else izq.innerHTML = der.innerHTML = MODO === 'nuevo' ? fuegos(Math.round(w), Math.round(h), grande) : lado(Math.round(w), Math.round(h), grande);
+    else izq.innerHTML = der.innerHTML = MODO === 'nuevo' ? fuegos(Math.round(w), Math.round(h), grande) : MODO === 'reyes' ? estrellas(Math.round(w), Math.round(h), grande) : lado(Math.round(w), Math.round(h), grande);
     // Pie: árbol y Papá Noel (o copas y globos el 1 de enero), del tamaño que quepa a los lados sin tocar el contenido ni las esquinas
     var abajo = hr.bottom, techo = arriba + (w < 40 ? 0 : h) + 12, th = Math.min(grande ? 260 : 130, abajo - techo);
-    while (th >= 64 && 140 * th / 200 > libreEntre(abajo - th, abajo)) th -= 6;
+    if (MODO === 'reyes') { pie.innerHTML = caravana(Math.round(W), bh); return; }
+    var anchoLado = MODO === 'navidad' ? 160 : 140;   // Papá Noel con Rudolf necesita más hueco
+    while (th >= 64 && anchoLado * th / 200 > libreEntre(abajo - th, abajo)) th -= 6;
     pie.innerHTML = escena(Math.round(W), th >= 64 ? Math.round(th) : 0);
   }
   dibujar();
@@ -2577,6 +2761,5 @@ showPage('home');
   dibujar();
 })();
 </script>
-
 </body>
 </html>
