@@ -2258,9 +2258,9 @@ showPage('home');
 </style>
 <script>
 (function () {
-  // Del 4 de diciembre de 2026 al 6 de enero de 2027: Navidad; el 1 de enero de 2027, Año Nuevo. Fuera de esas fechas, nada.
+  // Del 4 al 31 de diciembre de 2026: Navidad; del 1 al 6 de enero de 2027: Año Nuevo. Desde el 7 de enero, nada.
   var hoy = new Date(), dia = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
-  var MODO = window.__xmasModo || (dia === '2027-01-01' ? 'nuevo' : dia >= '2026-12-04' && dia <= '2027-01-06' ? 'navidad' : '');
+  var MODO = window.__xmasModo || (dia >= '2027-01-01' && dia <= '2027-01-06' ? 'nuevo' : dia >= '2026-12-04' && dia <= '2026-12-31' ? 'navidad' : '');
   if (!MODO) return;
   var GRACIAS = { es: 'Gracias por confiar en nosotros', en: 'Thank you for choosing us', fr: 'Merci de votre confiance', de: 'Danke für Ihr Vertrauen', it: 'Grazie per la vostra fiducia', nl: 'Bedankt voor uw vertrouwen', pl: 'Dziękujemy za zaufanie', fi: 'Kiitos luottamuksestanne' };
   var SALUDO = {
