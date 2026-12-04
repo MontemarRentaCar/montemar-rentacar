@@ -2216,7 +2216,7 @@ showPage('home');
   }
 })();
 </script>
-<!-- Fiestas (IDEAS U151): Navidad del 4 al 31 de diciembre de 2026, Año Nuevo del 1 al 4 de enero de 2027 y Reyes del 5 (cabalgata) al 8 de enero; el 9 se quita sola. -->
+<!-- Fiestas (IDEAS U151), todos los años solas: Navidad del 4 al 31 de diciembre, Año Nuevo del 1 al 4 de enero (con el número del año que empieza) y Reyes del 5 (cabalgata) al 8 de enero; el 9 se quitan. -->
 <style>
 .nav-xmas{position:absolute;left:0;right:0;top:68px;height:40px;pointer-events:none;z-index:1}
 .nav-xmas svg{display:block;width:100%;height:40px;overflow:visible}
@@ -2268,15 +2268,17 @@ showPage('home');
 </style>
 <script>
 (function () {
-  // Del 4 al 31 de diciembre de 2026: Navidad; del 1 al 4 de enero de 2027: Año Nuevo; del 5 (cabalgata) al 8 de enero: Reyes. Desde el 9 de enero, nada.
-  var hoy = new Date(), dia = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
-  var MODO = window.__xmasModo || (dia >= '2027-01-05' && dia <= '2027-01-08' ? 'reyes' : dia >= '2027-01-01' && dia <= '2027-01-04' ? 'nuevo' : dia >= '2026-12-04' && dia <= '2026-12-31' ? 'navidad' : '');
+  // Todos los años: del 4 al 31 de diciembre, Navidad; del 1 al 4 de enero, Año Nuevo; del 5 (cabalgata) al 8 de enero, Reyes. Del 9 de enero al 3 de diciembre, nada.
+  var hoy = window.__xmasHoy || new Date(), dia = ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
+  // el año que se felicita: en enero, el de ese mismo enero; en diciembre (vista previa), el que va a empezar
+  var ANIO = String(hoy.getFullYear() + (hoy.getMonth() === 11 ? 1 : 0));
+  var MODO = window.__xmasModo || (dia >= '01-05' && dia <= '01-08' ? 'reyes' : dia >= '01-01' && dia <= '01-04' ? 'nuevo' : dia >= '12-04' ? 'navidad' : '');
   if (!MODO) return;
   var GRACIAS = { es: 'Gracias por confiar en nosotros', en: 'Thank you for choosing us', fr: 'Merci de votre confiance', de: 'Danke für Ihr Vertrauen', it: 'Grazie per la vostra fiducia', nl: 'Bedankt voor uw vertrouwen', pl: 'Dziękujemy za zaufanie', fi: 'Kiitos luottamuksestanne' };
   var SALUDO = {
     navidad: { es: '¡Felices fiestas!', en: 'Happy holidays!', fr: 'Joyeuses fêtes !', de: 'Frohe Festtage!', it: 'Buone feste!', nl: 'Fijne feestdagen!', pl: 'Wesołych Świąt!', fi: 'Hyvää joulua!' },
     reyes: { es: '¡Felices Reyes!', en: 'Happy Epiphany!', fr: 'Joyeuse Épiphanie !', de: 'Frohes Dreikönigsfest!', it: 'Buona Epifania!', nl: 'Fijne Driekoningen!', pl: 'Wesołego Święta Trzech Króli!', fi: 'Hyvää loppiaista!' },
-    nuevo: { es: '¡Feliz 2027!', en: 'Happy New Year 2027!', fr: 'Bonne année 2027 !', de: 'Frohes neues Jahr 2027!', it: 'Buon anno 2027!', nl: 'Gelukkig nieuwjaar 2027!', pl: 'Szczęśliwego Nowego Roku 2027!', fi: 'Hyvää uutta vuotta 2027!' }
+    nuevo: { es: '¡Feliz ' + ANIO + '!', en: 'Happy New Year ' + ANIO + '!', fr: 'Bonne année ' + ANIO + ' !', de: 'Frohes neues Jahr ' + ANIO + '!', it: 'Buon anno ' + ANIO + '!', nl: 'Gelukkig nieuwjaar ' + ANIO + '!', pl: 'Szczęśliwego Nowego Roku ' + ANIO + '!', fi: 'Hyvää uutta vuotta ' + ANIO + '!' }
   };
   var hero = document.getElementById('heroSection'), inner = hero && hero.querySelector('.hero-inner');
   if (!hero || !inner) return;
@@ -2539,11 +2541,11 @@ showPage('home');
       '<line x1="66" y1="50" x2="66" y2="56" stroke="#F3D27A" stroke-width="2" stroke-linecap="round"/><line x1="52" y1="58" x2="56" y2="62" stroke="#F3D27A" stroke-width="2" stroke-linecap="round"/><line x1="80" y1="58" x2="76" y2="62" stroke="#F3D27A" stroke-width="2" stroke-linecap="round"/></g>';
   }
 
-  // 1 de enero: globos dorados y plateados con «2027» (caja de 140 x 200)
+  // 1 de enero: globos dorados y plateados con el año que empieza (p. ej. «2027») (caja de 140 x 200)
   function globos() {
     var s = '<defs><linearGradient id="xgoro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE6A6"/><stop offset=".5" stop-color="#E0B54A"/><stop offset="1" stop-color="#A8781C"/></linearGradient>' +
       '<linearGradient id="xgplata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D5DEE8"/><stop offset="1" stop-color="#8FA3B8"/></linearGradient></defs>';
-    var D = [['2', 18, 78, -8, 'xgoro', 'a'], ['0', 50, 64, 4, 'xgplata', 'b'], ['2', 84, 76, -4, 'xgoro', 'c'], ['7', 116, 62, 8, 'xgplata', 'd']];
+    var D = [[ANIO.charAt(0), 18, 78, -8, 'xgoro', 'a'], [ANIO.charAt(1), 50, 64, 4, 'xgplata', 'b'], [ANIO.charAt(2), 84, 76, -4, 'xgoro', 'c'], [ANIO.charAt(3), 116, 62, 8, 'xgplata', 'd']];
     for (var i = 0; i < 4; i++) {
       var d = D[i];
       s += '<path d="M' + d[1] + ',' + (d[2] + 8) + ' C' + (d[1] + 6) + ',' + (d[2] + 50) + ' ' + (66 + (d[1] - 66) * 0.3) + ',150 ' + 68 + ',194" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>' +
